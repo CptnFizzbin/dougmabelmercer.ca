@@ -11,14 +11,14 @@ jobs:
 
     steps:
       - name: Production Deploy
-        uses: appleboy/ssh-action@v0.1.2
+        uses: appleboy/ssh-action@v1.2.5
         with:
           username: ${{ secrets.PROD_USER }}
           key: ${{ secrets.PROD_KEY }}
           host: dougmabelmercer.ca
           port: 22
-          script_stop: true
           script: |
+            set -e
             cd /opt/web-apps/dougmabelmercer.ca
             git pull
             ./script/deploy.sh
